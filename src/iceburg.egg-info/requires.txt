@@ -1,0 +1,8 @@
+ollama>=0.2.1
+chromadb>=0.5.5
+pydantic>=2.8.0
+networkx>=3.2.1
+numpy>=1.26.0
+orjson>=3.10.0
+python-dotenv>=1.0.1
+click>=8.1.7

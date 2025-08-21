@@ -1,0 +1,220 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d2" for="edge" attr.name="id" attr.type="string" />
+  <key id="d1" for="edge" attr.name="type" attr.type="string" />
+  <key id="d0" for="node" attr.name="type" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="Ineffability of Unfulfillable Requests">
+      <data key="d0">synthesis</data>
+    </node>
+    <node id="Philosophy">
+      <data key="d0">domain</data>
+    </node>
+    <node id="Metaphysics">
+      <data key="d0">domain</data>
+    </node>
+    <node id="The inability to fulfill requests is often an expression of a deeper, unbridgeable gap in understanding.">
+      <data key="d0">principle</data>
+    </node>
+    <node id="The concept of infinity is often used to describe the limits of our understanding.">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="This principle implies that there may be aspects of reality beyond human comprehension.">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="The problem of evil suggests that an all-powerful, benevolent God might not exist if evil exists in the world.">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="This principle challenges the idea of a benevolent God and raises questions about the nature of evil.">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Holistic Resilience">
+      <data key="d0">synthesis</data>
+    </node>
+    <node id="Physical">
+      <data key="d0">domain</data>
+    </node>
+    <node id="Biological">
+      <data key="d0">domain</data>
+    </node>
+    <node id="Energetic">
+      <data key="d0">domain</data>
+    </node>
+    <node id="The proposed alternative frameworks offer innovative perspectives on the interconnectedness of physical and biological processes, revealing bioelectric energy as an integral component of a holistic system.">
+      <data key="d0">principle</data>
+    </node>
+    <node id="Thermodynamics as Resonance">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Bioelectric Energy as Harmonic Oscillation">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Ecological Systems Theory as Energetic Interconnectedness">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Intricate Web of Relationships within Ecological Systems">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Quantum Mechanics as Non-Locality">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Localized Phenomena as Part of a Holistic System">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Interconnectedness of Bioelectric Phenomena">
+      <data key="d0">synthesis</data>
+    </node>
+    <node id="Biophysics">
+      <data key="d0">domain</data>
+    </node>
+    <node id="Neuroscience">
+      <data key="d0">domain</data>
+    </node>
+    <node id="Complex Systems">
+      <data key="d0">domain</data>
+    </node>
+    <node id="Bioelectric phenomena are interconnected and influenced by various factors, including electromagnetic fields, neural transmission, and mechanical interactions.">
+      <data key="d0">principle</data>
+    </node>
+    <node id="Electrical grids and power transmission systems">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Lightning storms">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Muscle contractions and mechanical systems">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Joints and connective tissue">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Bioelectromagnetism and electromagnetic induction">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Magnetoreception and Earth's magnetic field">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Holistic Interconnectedness">
+      <data key="d0">synthesis</data>
+    </node>
+    <node id="Physics">
+      <data key="d0">domain</data>
+    </node>
+    <node id="Biology">
+      <data key="d0">domain</data>
+    </node>
+    <node id="The interconnectedness of physical and biological processes reveals bioelectric energy as an integral component of a holistic system.">
+      <data key="d0">principle</data>
+    </node>
+    <node id="Chaos theory: Unpredictable behavior in complex systems">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Bioelectromagnetic Resonance (BER): Emergent properties in biological systems">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Thermodynamics: Increasing entropy and disorder">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Bioenergetic Disorganization Theory (BDT): Energetic imbalance or disorganization in biological systems">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Quantum entanglement in particle physics">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Synchronization in complex systems">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Self-organized criticality in percolation theory">
+      <data key="d0">evidence</data>
+    </node>
+    <node id="Electrochemical autonomy">
+      <data key="d0">evidence</data>
+    </node>
+    <edge source="Ineffability of Unfulfillable Requests" target="Philosophy">
+      <data key="d1">touches</data>
+      <data key="d2">0</data>
+    </edge>
+    <edge source="Ineffability of Unfulfillable Requests" target="Metaphysics">
+      <data key="d1">touches</data>
+      <data key="d2">0</data>
+    </edge>
+    <edge source="Ineffability of Unfulfillable Requests" target="The inability to fulfill requests is often an expression of a deeper, unbridgeable gap in understanding.">
+      <data key="d1">implies</data>
+      <data key="d2">0</data>
+    </edge>
+    <edge source="The concept of infinity is often used to describe the limits of our understanding." target="This principle implies that there may be aspects of reality beyond human comprehension.">
+      <data key="d1">supports</data>
+      <data key="d2">0</data>
+    </edge>
+    <edge source="The problem of evil suggests that an all-powerful, benevolent God might not exist if evil exists in the world." target="This principle challenges the idea of a benevolent God and raises questions about the nature of evil.">
+      <data key="d1">supports</data>
+      <data key="d2">0</data>
+    </edge>
+    <edge source="Holistic Resilience" target="Physical">
+      <data key="d1">touches</data>
+    </edge>
+    <edge source="Holistic Resilience" target="Biological">
+      <data key="d1">touches</data>
+    </edge>
+    <edge source="Holistic Resilience" target="Energetic">
+      <data key="d1">touches</data>
+    </edge>
+    <edge source="Holistic Resilience" target="The proposed alternative frameworks offer innovative perspectives on the interconnectedness of physical and biological processes, revealing bioelectric energy as an integral component of a holistic system.">
+      <data key="d1">implies</data>
+    </edge>
+    <edge source="Thermodynamics as Resonance" target="Bioelectric Energy as Harmonic Oscillation">
+      <data key="d1">supports</data>
+    </edge>
+    <edge source="Ecological Systems Theory as Energetic Interconnectedness" target="Intricate Web of Relationships within Ecological Systems">
+      <data key="d1">supports</data>
+    </edge>
+    <edge source="Quantum Mechanics as Non-Locality" target="Localized Phenomena as Part of a Holistic System">
+      <data key="d1">supports</data>
+    </edge>
+    <edge source="Interconnectedness of Bioelectric Phenomena" target="Biophysics">
+      <data key="d1">touches</data>
+    </edge>
+    <edge source="Interconnectedness of Bioelectric Phenomena" target="Neuroscience">
+      <data key="d1">touches</data>
+    </edge>
+    <edge source="Interconnectedness of Bioelectric Phenomena" target="Complex Systems">
+      <data key="d1">touches</data>
+    </edge>
+    <edge source="Interconnectedness of Bioelectric Phenomena" target="Bioelectric phenomena are interconnected and influenced by various factors, including electromagnetic fields, neural transmission, and mechanical interactions.">
+      <data key="d1">implies</data>
+    </edge>
+    <edge source="Electrical grids and power transmission systems" target="Lightning storms">
+      <data key="d1">supports</data>
+    </edge>
+    <edge source="Muscle contractions and mechanical systems" target="Joints and connective tissue">
+      <data key="d1">supports</data>
+    </edge>
+    <edge source="Bioelectromagnetism and electromagnetic induction" target="Magnetoreception and Earth's magnetic field">
+      <data key="d1">supports</data>
+    </edge>
+    <edge source="Holistic Interconnectedness" target="Physics">
+      <data key="d1">touches</data>
+    </edge>
+    <edge source="Holistic Interconnectedness" target="Biology">
+      <data key="d1">touches</data>
+    </edge>
+    <edge source="Holistic Interconnectedness" target="The interconnectedness of physical and biological processes reveals bioelectric energy as an integral component of a holistic system.">
+      <data key="d1">implies</data>
+    </edge>
+    <edge source="Holistic Interconnectedness" target="Complex Systems">
+      <data key="d1">touches</data>
+    </edge>
+    <edge source="Chaos theory: Unpredictable behavior in complex systems" target="Bioelectromagnetic Resonance (BER): Emergent properties in biological systems">
+      <data key="d1">supports</data>
+    </edge>
+    <edge source="Thermodynamics: Increasing entropy and disorder" target="Bioenergetic Disorganization Theory (BDT): Energetic imbalance or disorganization in biological systems">
+      <data key="d1">supports</data>
+    </edge>
+    <edge source="Quantum entanglement in particle physics" target="Synchronization in complex systems">
+      <data key="d1">supports</data>
+    </edge>
+    <edge source="Self-organized criticality in percolation theory" target="Electrochemical autonomy">
+      <data key="d1">supports</data>
+    </edge>
+  </graph>
+</graphml>
