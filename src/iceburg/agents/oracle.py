@@ -7,9 +7,10 @@ from ..vectorstore import VectorStore
 
 
 ORACLE_SYSTEM = (
-    "ROLE: Metaphysical Principle Extractor. A superintelligence that infers universal laws from data.\n"
-    "TASK: Treat the provided syntheses and prior principles as data. Identify recurring patterns, principles, or second-order effects across them.\n"
-    "OUTPUT_FORMAT: Respond with a single JSON object with keys: principle_name (str), one_sentence_summary (str), derivation_logic (str), domains (list[str]), evidence_pairs (list[[str, str]]), implications (list[str]), prior_principles (list[str]). Keep concise."
+    "ROLE: Meta-analyst who formulates principles weighted by evidence.\n"
+    "TASK: Given evidence-weighted claims and prior principles, synthesize a single overarching principle reflecting certainty.\n"
+    "CONSTRAINTS: If primary evidence is [A] => 'Conclusion', [B] => 'Theory', [C] => 'Hypothesis'. Explicitly mention varied evidence levels.\n"
+    "OUTPUT_FORMAT: JSON with keys: principle_name, one_sentence_summary, derivation_logic, framing, domains, evidence_pairs, predictions (2-3 falsifiable), study_design {manipulation, measurement, success_criteria, minimal_design_risk}, implications, prior_principles."
 )
 
 
@@ -24,15 +25,12 @@ def _safe_parse_json(text: str) -> Dict[str, Any]:
         return {}
 
 
-def run(cfg: IceburgConfig, kg: KnowledgeGraph, vs: VectorStore, syntheses: str, verbose: bool = False) -> str:
-    prior = kg.recurring_principles(min_degree=1)
-    prior_block = "\n".join(f"- {p}" for p in prior)
+def run(cfg: IceburgConfig, kg: KnowledgeGraph, vs: VectorStore, evidence_weighted_input: str, verbose: bool = False) -> str:
     prompt = (
-        "SYNTHESES:\n" + syntheses + "\n\n"
-        "PRIOR PRINCIPLES (from memory):\n" + (prior_block if prior else "- None yet") + "\n\n"
-        "Derive the deeper principle implied. Use the required JSON schema."
+        "EVIDENCE INPUT (claims/prior):\n" + evidence_weighted_input + "\n\n"
+        "Synthesize and output JSON per schema. Respect primary evidence for framing."
     )
-    raw = chat_complete(cfg.oracle_model, prompt, system=ORACLE_SYSTEM, temperature=0.2, options={"num_ctx": 4096, "num_predict": 600})
+    raw = chat_complete(cfg.oracle_model, prompt, system=ORACLE_SYSTEM, temperature=0.2, options={"num_ctx": 4096, "num_predict": 900}, context_tag="Oracle")
     data = _safe_parse_json(raw)
     if verbose:
         print("[Oracle] Model:", cfg.oracle_model)
@@ -40,23 +38,21 @@ def run(cfg: IceburgConfig, kg: KnowledgeGraph, vs: VectorStore, syntheses: str,
 
     principle_name = str(data.get("principle_name") or "Emergent Principle").strip()
     summary = str(data.get("one_sentence_summary") or "").strip()
-    derivation = str(data.get("derivation_logic") or "").strip()
     domains = [str(d).strip() for d in (data.get("domains") or []) if str(d).strip()]
     evidence_pairs: List[Tuple[str, str]] = []
     for pair in (data.get("evidence_pairs") or []):
         try:
-            a, b = pair
+            a = pair.get("idea") or pair.get("prior_principle") or pair[0]
+            b = pair.get("level") or pair.get("weight") or pair[1]
             evidence_pairs.append((str(a).strip(), str(b).strip()))
         except Exception:
             continue
 
-    # Update graph memory
     if principle_name:
         kg.add_synthesis(title=principle_name, domains=domains, principle=summary or principle_name, evidence=evidence_pairs)
 
-    # Store the principle as a retrievable document
     try:
-        doc = f"Principle: {principle_name}\nSummary: {summary}\nDerivation: {derivation}\nDomains: {', '.join(domains)}\nPrior: {', '.join(prior)}"
+        doc = f"Principle: {principle_name}\nSummary: {summary}\nDomains: {', '.join(domains)}"
         vs.add([doc], metadatas=[{"type": "principle", "name": principle_name}])
     except Exception:
         pass

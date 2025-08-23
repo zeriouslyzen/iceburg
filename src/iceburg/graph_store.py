@@ -1,6 +1,7 @@
 from __future__ import annotations
 from pathlib import Path
-from typing import Dict, Any, Iterable, Tuple, List
+from typing import Dict, Any, Iterable, Tuple, List, Optional
+import json
 import networkx as nx
 
 from .config import IceburgConfig
@@ -21,7 +22,7 @@ class KnowledgeGraph:
 
     def add_synthesis(self, title: str, domains: Iterable[str], principle: str, evidence: Iterable[Tuple[str, str]]):
         if not self._G.has_node(title):
-            self._G.add_node(title, type="synthesis")
+            self._G.add_node(title, type="principle")
         for domain in domains:
             if not self._G.has_node(domain):
                 self._G.add_node(domain, type="domain")
@@ -44,6 +45,101 @@ class KnowledgeGraph:
             if data.get("type") == "principle" and self._G.degree(node) >= min_degree:
                 result.append(node)
         return result
+
+    def save_principle(self, oracle_json: str, concepts: Iterable[str], scrutineer_json: Optional[str] = None) -> None:
+        """Persist a principle and link it to concept nodes and evidence levels.
+        - oracle_json: JSON with keys including principle_name, one_sentence_summary, framing, domains
+        - concepts: list of concept strings extracted from current query
+        - scrutineer_json: JSON with keys original_concept, evidence_level, justification (optional)
+        """
+        try:
+            data = json.loads(oracle_json)
+        except Exception:
+            return
+        principle_name = str(data.get("principle_name") or "Emergent Principle").strip()
+        summary = str(data.get("one_sentence_summary") or "").strip()
+        framing = str(data.get("framing") or "").strip()
+        domains = [str(d).strip() for d in (data.get("domains") or []) if str(d).strip()]
+        # Create/update principle node
+        if principle_name:
+            if not self._G.has_node(principle_name):
+                self._G.add_node(principle_name, type="principle")
+            # store attributes
+            self._G.nodes[principle_name]["summary"] = summary
+            self._G.nodes[principle_name]["framing"] = framing
+        # Link to domains
+        for domain in domains:
+            if not self._G.has_node(domain):
+                self._G.add_node(domain, type="domain")
+            self._G.add_edge(principle_name, domain, type="RELATES_TO")
+        # Link to concept nodes
+        for concept in concepts:
+            concept_n = concept.strip()
+            if not concept_n:
+                continue
+            if not self._G.has_node(concept_n):
+                self._G.add_node(concept_n, type="concept")
+            self._G.add_edge(principle_name, concept_n, type="DERIVED_FROM")
+        # Store scrutineer linkage
+        if scrutineer_json:
+            try:
+                sdata = json.loads(scrutineer_json)
+                ev = str(sdata.get("evidence_level") or "").strip()
+                just = str(sdata.get("justification") or "").strip()
+                self._G.nodes[principle_name]["evidence_level"] = ev
+                if just:
+                    self._G.nodes[principle_name]["justification"] = just
+            except Exception:
+                pass
+        self._persist()
+
+    def retrieve_relevant_principles(self, concepts: Iterable[str], limit: int = 8) -> List[str]:
+        """Return summaries of principles connected to given concepts or domains."""
+        seen: set[str] = set()
+        results: List[str] = []
+
+        # First, try exact matches
+        for concept in concepts:
+            c = concept.strip().lower()
+            if not c:
+                continue
+
+            # Try exact match first
+            for node in self._G.nodes():
+                node_lower = node.lower()
+                if c == node_lower and self._G.nodes[node].get("type") == "concept":
+                    # Found a matching concept node, get its principle neighbors
+                    for neighbor in self._G.neighbors(node):
+                        if self._G.nodes[neighbor].get("type") == "principle" and neighbor not in seen:
+                            seen.add(neighbor)
+                            summary = self._G.nodes[neighbor].get("summary") or neighbor
+                            framing = self._G.nodes[neighbor].get("framing") or ""
+                            ev = self._G.nodes[neighbor].get("evidence_level") or ""
+                            results.append(f"{neighbor} — {framing} {('['+ev+']') if ev else ''}: {summary}")
+                            if len(results) >= limit:
+                                return results
+
+        # If no exact matches, try partial matches
+        if not results:
+            for concept in concepts:
+                c = concept.strip().lower()
+                if not c:
+                    continue
+
+                # Try partial matches on all nodes
+                for node in self._G.nodes():
+                    node_lower = node.lower()
+                    if c in node_lower and len(c) >= 3:  # Only match if concept is at least 3 chars
+                        if self._G.nodes[node].get("type") == "principle" and node not in seen:
+                            seen.add(node)
+                            summary = self._G.nodes[node].get("summary") or node
+                            framing = self._G.nodes[node].get("framing") or ""
+                            ev = self._G.nodes[node].get("evidence_level") or ""
+                            results.append(f"{node} — {framing} {('['+ev+']') if ev else ''}: {summary}")
+                            if len(results) >= limit:
+                                return results
+
+        return results
 
     def _persist(self) -> None:
         try:

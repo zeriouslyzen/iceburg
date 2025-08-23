@@ -128,7 +128,14 @@ def iceberg_protocol(initial_query: str, fast: bool = False, hybrid: bool = Fals
     concepts = _extract_concepts(initial_query)
     if verbose:
         print("[STATUS] Retrieving relevant memories...")
+        print(f"[MEMORY] Extracted concepts: {concepts}")
+
     prior_list = kg.retrieve_relevant_principles(concepts)
+
+    if verbose:
+        print(f"[MEMORY] Retrieved {len(prior_list)} prior principles")
+        if prior_list:
+            print("[MEMORY] Sample principle:", prior_list[0][:100] + "..." if len(prior_list[0]) > 100 else prior_list[0])
     if domains:
         filtered = []
         for p in prior_list:
@@ -146,23 +153,32 @@ def iceberg_protocol(initial_query: str, fast: bool = False, hybrid: bool = Fals
     })
     principle = oracle.run(cfg, kg, vs, oracle_input, verbose=verbose)
 
-    # Code Generation with Weaver Agent (non-breaking addition)
+    # Code Generation with Weaver Agent (now default behavior)
     generated_code = None
-    if hasattr(cfg, 'enable_code_generation') and getattr(cfg, 'enable_code_generation', False):
-        try:
-            from .agents import weaver
-            generated_code = weaver.run(cfg, principle, verbose=verbose)
-            
-            if verbose:
-                print(f"[WEAVER] Code generation complete")
-                
-        except ImportError:
-            # Weaver not available, continue normally
-            pass
-        except Exception as e:
-            # Weaver failed, continue normally
-            if verbose:
-                print(f"[WEAVER] Code generation failed: {e}")
+    try:
+        from .agents import weaver
+        if verbose:
+            print("[WEAVER] Generating code from principle...")
+        generated_code = weaver.run(cfg, principle, verbose=verbose)
+
+        if verbose and generated_code:
+            print(f"\n{'='*60}")
+            print("🤖 GENERATED CODE:")
+            print(f"{'='*60}")
+            print(generated_code)
+            print(f"{'='*60}\n")
+        elif verbose:
+            print("[WEAVER] No code generated")
+
+    except ImportError as e:
+        if verbose:
+            print(f"[WEAVER] Import error: {e}")
+    except Exception as e:
+        if verbose:
+            print(f"[WEAVER] Code generation failed: {e}")
+    
+    # Return the discovered principle
+    return principle
 
     # Emergence Intelligence Detection (non-breaking addition)
     try:

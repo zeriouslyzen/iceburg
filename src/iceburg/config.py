@@ -16,6 +16,8 @@ class IceburgConfig:
     synthesist_model: str
     oracle_model: str
     embed_model: str
+    enable_code_generation: bool = True
+    max_context_length: int = 8192  # Increased context window
     fast: bool = False
 
 
@@ -28,6 +30,7 @@ def load_config() -> IceburgConfig:
     preferred_synthesist = os.getenv("ICEBURG_SYNTHESIST_MODEL", "llama3:70b-instruct")
     preferred_oracle = os.getenv("ICEBURG_ORACLE_MODEL", "llama3:70b-instruct")
     preferred_embed = os.getenv("ICEBURG_EMBED_MODEL", "nomic-embed-text")
+    enable_code_gen = os.getenv("ICEBURG_ENABLE_CODE_GENERATION", "0") == "1"
 
     surveyor_m, dissident_m, synthesist_m, oracle_m, embed_m = resolve_models(
         preferred_surveyor,
@@ -44,6 +47,7 @@ def load_config() -> IceburgConfig:
         synthesist_model=synthesist_m,
         oracle_model=oracle_m,
         embed_model=embed_m,
+        enable_code_generation=enable_code_gen,
         fast=False,
     )
 
@@ -58,6 +62,7 @@ def load_config_fast() -> IceburgConfig:
         synthesist_model=y,
         oracle_model=o,
         embed_model=e,
+        enable_code_generation=base.enable_code_generation,
         fast=True,
     )
 
@@ -72,5 +77,6 @@ def load_config_hybrid() -> IceburgConfig:
         synthesist_model=y,
         oracle_model=o,
         embed_model=e,
+        enable_code_generation=base.enable_code_generation,
         fast=False,
     )

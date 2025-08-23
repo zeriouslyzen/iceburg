@@ -3,11 +3,14 @@ pyproject.toml
 src/iceburg/__init__.py
 src/iceburg/cli.py
 src/iceburg/config.py
+src/iceburg/emergence_detector.py
 src/iceburg/graph_store.py
+src/iceburg/intelligence_feed.py
 src/iceburg/llm.py
 src/iceburg/model_select.py
 src/iceburg/protocol.py
 src/iceburg/report.py
+src/iceburg/training_data_generator.py
 src/iceburg/vectorstore.py
 src/iceburg.egg-info/PKG-INFO
 src/iceburg.egg-info/SOURCES.txt
@@ -18,5 +21,9 @@ src/iceburg.egg-info/top_level.txt
 src/iceburg/agents/__init__.py
 src/iceburg/agents/dissident.py
 src/iceburg/agents/oracle.py
+src/iceburg/agents/scrutineer.py
 src/iceburg/agents/surveyor.py
 src/iceburg/agents/synthesist.py
+src/iceburg/agents/weaver.py
+src/iceburg/tools/__init__.py
+src/iceburg/tools/science_search.py

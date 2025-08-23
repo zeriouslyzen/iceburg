@@ -23,7 +23,7 @@ def run(cfg: IceburgConfig, vs: VectorStore, query: str, verbose: bool = False) 
         f"CONTEXT (established sources):\n{context_block if context_block else 'No local sources available.'}\n\n"
         "Respond in clear, structured markdown."
     )
-    result = chat_complete(cfg.surveyor_model, prompt, system=SURVEYOR_SYSTEM, temperature=0.1, options={"num_ctx": 2048, "num_predict": 512})
+    result = chat_complete(cfg.surveyor_model, prompt, system=SURVEYOR_SYSTEM, temperature=0.1, options={"num_ctx": 2048, "num_predict": 512}, context_tag="Surveyor")
     if verbose:
         print("[Surveyor] Model:", cfg.surveyor_model)
         print(result)

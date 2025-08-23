@@ -1,0 +1,15 @@
+{
+  "cross_domain_synthesis": 4,
+  "domains": {
+    "Biological Systems": 1,
+    "Complexity": 1,
+    "Quantum Physics": 2,
+    "Complexity Theory": 2,
+    "Information Theory": 2,
+    "Complex Systems": 1,
+    "Emergence": 1
+  },
+  "pattern_types": {
+    "cross_domain": 4
+  }
+}
