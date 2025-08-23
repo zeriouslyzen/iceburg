@@ -3,4 +3,6 @@ __all__ = [
     "dissident",
     "synthesist",
     "oracle",
+    "scrutineer",
+    "weaver",
 ]
