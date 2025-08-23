@@ -5,4 +5,5 @@ __all__ = [
     "oracle",
     "scrutineer",
     "weaver",
+    "scribe",
 ]

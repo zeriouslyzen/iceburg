@@ -488,6 +488,18 @@
 <node id="Quantum mechanics can improve classical AI models, and emergent phenomena play a crucial role in understanding physical phenomena.">
   <data key="d0">principle</data>
 </node>
+<node id="Simulation Ecosystems">
+  <data key="d0">principle</data>
+</node>
+<node id="Computational Simulation">
+  <data key="d0">domain</data>
+</node>
+<node id="Emergent Phenomena">
+  <data key="d0">domain</data>
+</node>
+<node id="Simulation ecosystems that integrate physical embodiment, self-organization, and adaptability can achieve exponential speedups and better capture complex emergent phenomena.">
+  <data key="d0">principle</data>
+</node>
 <edge source="Ineffability of Unfulfillable Requests" target="Philosophy">
   <data key="d1">touches</data>
   <data key="d2">0</data>
@@ -932,6 +944,18 @@
   <data key="d1">touches</data>
 </edge>
 <edge source="The Interplay Between Physics and Computation" target="Quantum mechanics can improve classical AI models, and emergent phenomena play a crucial role in understanding physical phenomena.">
+  <data key="d1">implies</data>
+</edge>
+<edge source="Simulation Ecosystems" target="Computational Simulation">
+  <data key="d1">touches</data>
+</edge>
+<edge source="Simulation Ecosystems" target="Complex Systems">
+  <data key="d1">touches</data>
+</edge>
+<edge source="Simulation Ecosystems" target="Emergent Phenomena">
+  <data key="d1">touches</data>
+</edge>
+<edge source="Simulation Ecosystems" target="Simulation ecosystems that integrate physical embodiment, self-organization, and adaptability can achieve exponential speedups and better capture complex emergent phenomena.">
   <data key="d1">implies</data>
 </edge>
 </graph></graphml>

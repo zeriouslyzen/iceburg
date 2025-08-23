@@ -177,6 +177,30 @@ def iceberg_protocol(initial_query: str, fast: bool = False, hybrid: bool = Fals
         if verbose:
             print(f"[WEAVER] Code generation failed: {e}")
     
+    # Knowledge Synthesis with Scribe Agent (complementary to Weaver)
+    generated_knowledge = None
+    try:
+        from .agents import scribe
+        if verbose:
+            print("[SCRIBE] Generating knowledge synthesis...")
+        generated_knowledge = scribe.run(cfg, principle, verbose=verbose)
+
+        if verbose and generated_knowledge:
+            print(f"\n{'='*60}")
+            print("📚 GENERATED KNOWLEDGE:")
+            print(f"{'='*60}")
+            print(generated_knowledge)
+            print(f"{'='*60}\n")
+        elif verbose:
+            print("[SCRIBE] No knowledge generated")
+
+    except ImportError as e:
+        if verbose:
+            print(f"[SCRIBE] Import error: {e}")
+    except Exception as e:
+        if verbose:
+            print(f"[SCRIBE] Knowledge generation failed: {e}")
+    
     # Return the discovered principle
     return principle
 
