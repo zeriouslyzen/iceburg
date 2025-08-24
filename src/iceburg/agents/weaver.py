@@ -54,7 +54,27 @@ def run(cfg, oracle_output: str, verbose: bool = False) -> str:
     if verbose:
         print("[Weaver] Code generation complete")
     
-    return code
+    # Test the generated algorithm in the virtual lab
+    if verbose:
+        print("[Weaver] Testing algorithm in virtual lab...")
+    
+    lab_test_results = _test_algorithm_in_lab(code, principle_name)
+    
+    # Combine code and lab test results
+    final_output = f"""
+{code}
+
+{'='*60}
+🧪 LAB TESTING RESULTS
+{'='*60}
+
+{lab_test_results}
+"""
+    
+    if verbose:
+        print("[Weaver] Lab testing complete")
+    
+    return final_output
 
 
 def _extract_json_from_text(text: str) -> dict:
